@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avance Proyecto Integrador - WebAR e IA | UETS</title>
+    <style>
+      :root {
+        --azul-salesiano: #0f294a;
+        --azul-acento: #2563eb;
+        --celeste-suave: #eff6ff;
+        --amarillo-salesiano: #f59e0b;
+        --texto-oscuro: #1e293b;
+        --texto-suave: #475569;
+        --fondo: #f8fafc;
+        --blanco: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--fondo);
+        color: var(--texto-oscuro);
+        line-height: 1.6;
+      }
+
+      /* Encabezado principal */
+      header {
+        background: linear-gradient(135deg, var(--azul-salesiano), #1e40af);
+        color: var(--blanco);
+        padding: 3rem 1.5rem;
+        text-align: center;
+        border-bottom: 5px solid var(--amarillo-salesiano);
+      }
+
+      .badge-institucion {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      header h1 {
+        font-size: 1.9rem;
+        max-width: 850px;
+        margin: 0 auto 0.8rem auto;
+        line-height: 1.25;
+      }
+
+      header p {
+        max-width: 720px;
+        margin: 0 auto;
+        color: #dbeafe;
+        font-size: 1.05rem;
+      }
+
+      .meta-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .meta-item {
+        background: rgba(15, 23, 42, 0.45);
+        padding: 0.45rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      /* Contenedor principal */
+      main {
+        max-width: 1050px;
+        margin: 2.5rem auto;
+        padding: 0 1.25rem;
+      }
+
+      .seccion-titulo {
+        font-size: 1.45rem;
+        color: var(--azul-salesiano);
+        margin-bottom: 0.5rem;
+        border-left: 5px solid var(--azul-acento);
+        padding-left: 0.75rem;
+      }
+
+      .seccion-subtitulo {
+        color: var(--texto-suave);
+        margin-bottom: 1.75rem;
+      }
+
+      /* Tarjetas de Avance */
+      .grid-modulos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        background: var(--blanco);
+        border-radius: 14px;
+        padding: 1.6rem;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .estado {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 0.85rem;
+        text-transform: uppercase;
+      }
+
+      .estado-completado {
+        background: #d1fae5;
+        color: #065f46;
+      }
+
+      .estado-proceso {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .estado-arquitectura {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+        color: var(--azul-salesiano);
+        margin-bottom: 0.75rem;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        color: var(--texto-suave);
+        margin-bottom: 0.9rem;
+      }
+
+      /* Espacio para imágenes completas sin recortar */
+      .galeria-evidencias {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        margin: 0.5rem 0 1rem 0;
+      }
+
+      .espacio-imagen {
+        border: 2px dashed #cbd5e1;
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 0.6rem;
+        text-align: center;
+      }
+
+      .espacio-imagen img {
+        width: 100%;
+        height: auto;
+        max-height: 260px;
+        object-fit: contain;
+        border-radius: 6px;
+        display: block;
+        margin: 0 auto;
+        background: #f1f5f9;
+      }
+
+      .espacio-imagen figcaption {
+        font-size: 0.78rem;
+        color: var(--texto-suave);
+        margin-top: 0.45rem;
+        line-height: 1.3;
+      }
+
+      .caja-porque {
+        background: var(--celeste-suave);
+        border-left: 4px solid var(--azul-acento);
+        padding: 0.85rem 1rem;
+        border-radius: 0 8px 8px 0;
+        font-size: 0.9rem;
+        margin-top: auto;
+      }
+
+      .caja-porque strong {
+        color: var(--azul-salesiano);
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .pendiente-nota {
+        margin-top: 0.85rem;
+        font-size: 0.86rem;
+        color: #b45309;
+        background: #fffbeb;
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        border: 1px dashed #f59e0b;
+      }
+
+      /* Tabla resumen tecnológico */
+      .tabla-contenedor {
+        background: var(--blanco);
+        border-radius: 14px;
+        overflow-x: auto;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 3rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        background: var(--azul-salesiano);
+        color: var(--blanco);
+        padding: 1rem;
+        font-size: 0.92rem;
+      }
+
+      td {
+        padding: 0.95rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.92rem;
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .tag-tech {
+        display: inline-block;
+        background: #e2e8f0;
+        color: var(--azul-salesiano);
+        font-weight: 600;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        margin: 0.15rem 0.2rem 0.15rem 0;
+      }
+
+      /* Flujo de integración */
+      .flujo-box {
+        background: var(--blanco);
+        border-radius: 14px;
+        padding: 1.8rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+      }
+
+      .pasos-flujo {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+        margin-top: 1.2rem;
+      }
+
+      .paso {
+        background: var(--fondo);
+        padding: 1rem;
+        border-radius: 10px;
+        border-top: 4px solid var(--azul-acento);
+      }
+
+      .paso span {
+        font-weight: 800;
+        color: var(--azul-acento);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+      }
+
+      .paso h4 {
+        margin: 0.3rem 0 0.4rem 0;
+        color: var(--azul-salesiano);
+        font-size: 1rem;
+      }
+
+      .paso p {
+        font-size: 0.88rem;
+        color: var(--texto-suave);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: var(--texto-suave);
+        font-size: 0.88rem;
+        border-top: 1px solid #e2e8f0;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="badge-institucion">Unidad Educativa Técnico Salesiano • Cuenca</div>
+      <h1>
+        Asistente Virtual Conversacional 3D con Realidad Aumentada Web (WebAR) e Inteligencia Artificial
+      </h1>
+      <p>
+        Informe web de avance técnico, herramientas seleccionadas y arquitectura de integración para la guía informativa y vocacional de los talleres.
+      </p>
+      <div class="meta-info">
+        <div class="meta-item"><strong>Integrantes:</strong> Andrés Nicolás Déleg Pinos • Melissa Lizbeth Pacheco Bermeo</div>
+        <div class="meta-item"><strong>Curso:</strong> 3.º Bachillerato E1 — Informática</div>
+        <div class="meta-item"><strong>Tutor:</strong> Paul Savala</div>
+      </div>
+    </header>
+
+    <main>
+      <h2 class="seccion-titulo">1. Estado Actual del Proyecto y Justificación Técnica</h2>
+      <p class="seccion-subtitulo">
+        Detalle de los componentes ya desarrollados, evidencias visuales, herramientas elegidas y el motivo técnico de cada decisión.
+      </p>
+
+      <div class="grid-modulos">
+        <!-- Módulo 1: QR y WebAR (una sola imagen) -->
+        <article class="card">
+          <div>
+            <span class="estado estado-completado">Prototipo Funcional</span>
+            <h3>1. Códigos QR y Entorno WebAR</h3>
+            <p>
+              Se implementó la estructura web base desplegada bajo protocolo seguro <strong>HTTPS</strong> (mediante GitHub Pages) vinculada a códigos QR. Al escanear el QR desde un dispositivo móvil, el navegador abre automáticamente la interfaz, solicita permisos de cámara y activa la escena de Realidad Aumentada mediante <strong>A-Frame y AR.js</strong> (actualmente validada con marcador y geometría base sin el personaje final).
+            </p>
+
+            <div class="galeria-evidencias">
+              <figure class="espacio-imagen">
+                <img src="WhatsApp Image 2026-12-09 at 5.25.02 AM.jpeg" alt="Prueba de código QR y cámara WebAR" />
+                <figcaption>QR, enlace HTTPS y cámara WebAR</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <div class="caja-porque">
+              <strong>¿Por qué usamos esta tecnología?</strong>
+              Al utilizar <em>WebAR</em> en lugar de una aplicación nativa instalable, cualquier estudiante, padre de familia o visitante puede acceder de inmediato escaneando el QR en la puerta del taller sin descargar ni instalar programas pesados en su teléfono.
+            </div>
+            <div class="pendiente-nota">
+              <strong>Siguiente paso:</strong> Reemplazar el objeto geométrico de prueba por el modelo 3D exportado de Bartolomé Garelli y vincular los marcadores específicos por taller.
+            </div>
+          </div>
+        </article>
+
+        <!-- Módulo 2: Diseño 2D a 3D (Bartolomé Garelli) -->
+        <article class="card">
+          <div>
+            <span class="estado estado-proceso">Diseño Listo • Modelado en Curso</span>
+            <h3>2. Diseño Conceptual y Modelado 3D (Bartolomé Garelli)</h3>
+            <p>
+              Se completó tanto el boceto principal como el arte conceptual acabado de <strong>Bartolomé Garelli</strong> como guía virtual (con vista frontal, despiece articulado y expresiones). Para llevarlo al entorno tridimensional se empleará <strong>Blender</strong> combinado con plataformas de generación asistida <strong>Imagen-a-3D y Auto-Rigging</strong> para obtener el modelo con esqueleto listo para animar.
+            </p>
+
+            <div class="galeria-evidencias">
+              <figure class="espacio-imagen">
+                <img src="WhatsApp Image 2026-12-10 at 9.44.08 PM.jpeg" alt="Boceto principal de Bartolomé Garelli" />
+                <figcaption>Boceto / vista frontal</figcaption>
+              </figure>
+              <figure class="espacio-imagen">
+                <img src="WhatsApp Image 2026-12-08 at 8.30.18 PM (1).jpeg" alt="Arte acabado, despiece y expresiones" />
+                <figcaption>Despiece y expresiones</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <div class="caja-porque">
+              <strong>¿Por qué usamos este flujo?</strong>
+              Partir de un diseño 2D terminado de Bartolomé Garelli y apoyarse en herramientas de conversión 3D con esqueleto automático (<em>rigging</em>) optimiza los tiempos de desarrollo, mientras que <strong>Blender</strong> permite ajustar, reducir polígonos y exportar un archivo <code>.glb</code> ligero para que cargue fluido en celulares.
+            </div>
+            <div class="pendiente-nota">
+              <strong>Siguiente paso:</strong> Finalizar la malla tridimensional con su esqueleto/animaciones básicas (reposo y habla) y exportar en formato <code>.glb</code>.
+            </div>
+          </div>
+        </article>
+
+        <!-- Módulo 3: ElevenLabs Agents -->
+        <article class="card">
+          <div>
+            <span class="estado estado-completado">Agente Creado y Probado</span>
+            <h3>3. Asistente Conversacional y Síntesis de Voz (ElevenLabs)</h3>
+            <p>
+              Se creó y configuró el agente conversacional en <strong>ElevenLabs Agents</strong> con instrucciones de rol institucional, selección de voz en español y una primera <strong>Base de Conocimientos</strong> cargada con datos institucionales y de la especialidad de Informática para validar respuestas coherentes sin inventar información.
+            </p>
+
+            <div class="galeria-evidencias">
+              <figure class="espacio-imagen">
+                <img src="WhatsApp Image 2026-12-11 at 5.50.27 AM.jpeg" alt="Configuración del agente en ElevenLabs" />
+                <figcaption>Panel del agente y prompt</figcaption>
+              </figure>
+              <figure class="espacio-imagen">
+                <img src="WhatsApp Image 2026-12-11 at 5.50.39 AM.jpeg" alt="Base de conocimientos cargada" />
+                <figcaption>Base de conocimiento</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <div class="caja-porque">
+              <strong>¿Por qué usamos ElevenLabs Agents?</strong>
+              Integra en un mismo entorno el reconocimiento de voz, el procesamiento conversacional, la base documental del colegio y una síntesis de voz natural de baja latencia, logrando que la interacción frente al taller sea cercana y comprensible.
+            </div>
+            <div class="pendiente-nota">
+              <strong>Siguiente paso:</strong> Recopilar y cargar la información oficial exacta de todas las figuras profesionales y talleres de la institución.
+            </div>
+          </div>
+        </article>
+
+        <!-- Módulo 4: Claude Code + ElevenLabs (sin espacio para imágenes) -->
+        <article class="card">
+          <div>
+            <span class="estado estado-arquitectura">Arquitectura Definida</span>
+            <h3>4. Integración de Claude Code junto a ElevenLabs</h3>
+            <p>
+              Se investigó y definió el uso de <strong>Claude Code</strong> como entorno de desarrollo asistido por IA para programar, conectar y orquestar la comunicación entre el frontend WebAR, el modelo 3D de Bartolomé Garelli y el agente de <strong>ElevenLabs</strong> (aprovechando los tokens para estructurar código y lógica de integración).
+            </p>
+          </div>
+
+          <div>
+            <div class="caja-porque">
+              <strong>¿Por qué conectamos Claude Code con ElevenLabs?</strong>
+              <strong>Claude Code</strong> agiliza la escritura y depuración precisa de los scripts en JavaScript/HTML que conectan los eventos de voz de ElevenLabs con las animaciones del personaje 3D, optimizando el uso de tokens para resolver lógica compleja, manejo de estados (escuchando/hablando) y parámetros dinámicos por taller sin errores de sintaxis.
+            </div>
+            <div class="pendiente-nota">
+              <strong>Siguiente paso:</strong> Implementar mediante Claude Code el puente en JavaScript que sincronice las respuestas de audio de ElevenLabs con la escena WebAR.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sección 2: Tabla resumen de herramientas -->
+      <h2 class="seccion-titulo">2. Stack Tecnológico y Justificación por Componente</h2>
+      <p class="seccion-subtitulo">
+        Resumen estructurado de las tecnologías implementadas y proyectadas en el proyecto integrador.
+      </p>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Herramientas / Tecnologías</th>
+              <th>Función en el Proyecto</th>
+              <th>Justificación (¿Por qué se eligió?)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Acceso Físico y Despliegue</strong></td>
+              <td>
+                <span class="tag-tech">Códigos QR</span>
+                <span class="tag-tech">GitHub Pages (HTTPS)</span>
+              </td>
+              <td>Enlace directo desde la puerta de cada taller hacia la aplicación web segura.</td>
+              <td>Permite acceso inmediato sin apps externas y cumple con el requisito obligatorio de certificado SSL (<code>HTTPS</code>) para habilitar cámara y micrófono en móviles.</td>
+            </tr>
+            <tr>
+              <td><strong>Motor WebAR y Frontend</strong></td>
+              <td>
+                <span class="tag-tech">HTML5 / CSS3 / JS</span>
+                <span class="tag-tech">A-Frame</span>
+                <span class="tag-tech">AR.js / WebAR</span>
+              </td>
+              <td>Activación de cámara móvil, reconocimiento de marcadores y renderizado 3D en pantalla.</td>
+              <td>Son estándares web abiertos, gratuitos y ligeros compatibles con navegadores modernos en Android e iOS.</td>
+            </tr>
+            <tr>
+              <td><strong>Modelado y Animación 3D</strong></td>
+              <td>
+                <span class="tag-tech">Blender</span>
+                <span class="tag-tech">IA Imagen-a-3D</span>
+                <span class="tag-tech">Auto-Rigging (.glb)</span>
+              </td>
+              <td>Transformación del diseño de Bartolomé Garelli en un avatar 3D articulado y optimizado.</td>
+              <td>Acelera la creación del esqueleto y malla base, permitiendo luego optimizar pesos y exportar a <code>.glb</code> para carga rápida en redes móviles.</td>
+            </tr>
+            <tr>
+              <td><strong>IA Conversacional y Voz</strong></td>
+              <td>
+                <span class="tag-tech">ElevenLabs Agents</span>
+                <span class="tag-tech">Knowledge Base</span>
+              </td>
+              <td>Comprensión de preguntas, consulta de datos de talleres y respuesta por voz natural.</td>
+              <td>Garantiza respuestas fluidas en español basadas exclusivamente en la documentación académica cargada por el equipo.</td>
+            </tr>
+            <tr>
+              <td><strong>Desarrollo e Integración</strong></td>
+              <td>
+                <span class="tag-tech">Claude Code</span>
+                <span class="tag-tech">VS Code</span>
+              </td>
+              <td>Programación asistida del puente técnico entre la interfaz WebAR, el avatar 3D y ElevenLabs.</td>
+              <td>Optimiza el desarrollo mediante generación y revisión contextual de código limpio, facilitando la conexión de APIs, eventos de audio y animaciones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Sección 3: Flujo de funcionamiento -->
+      <div class="flujo-box">
+        <h2 class="seccion-titulo">3. Arquitectura de Funcionamiento Integrado</h2>
+        <p class="seccion-subtitulo" style="margin-bottom: 0.5rem;">
+          Así operarán en conjunto todos los módulos una vez completada la integración final:
+        </p>
+        <div class="pasos-flujo">
+          <div class="paso">
+            <span>Paso 1 • Acceso</span>
+            <h4>Escaneo de QR</h4>
+            <p>El visitante escanea el código QR en la puerta del taller y abre la URL segura (HTTPS) del área correspondiente.</p>
+          </div>
+          <div class="paso">
+            <span>Paso 2 • Visión AR</span>
+            <h4>Cámara y Avatar 3D</h4>
+            <p>El navegador activa la cámara WebAR y proyecta el modelo <code>.glb</code> de Bartolomé Garelli sobre el marcador.</p>
+          </div>
+          <div class="paso">
+            <span>Paso 3 • Orquestación</span>
+            <h4>Lógica con Claude Code</h4>
+            <p>El código JavaScript estructurado con Claude Code conecta el micrófono, el estado del avatar y el agente conversacional.</p>
+          </div>
+          <div class="paso">
+            <span>Paso 4 • Respuesta</span>
+            <h4>Voz e Info con ElevenLabs</h4>
+            <p>ElevenLabs consulta la base de datos de las figuras profesionales y responde por voz mientras el avatar se anima.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Proyecto Integrador de Grado • Figura Profesional de Informática • Unidad Educativa Técnico Salesiano (Cuenca, Ecuador)
+    </footer>
+  </body>
+</html>
